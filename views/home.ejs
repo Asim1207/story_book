@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to StorySpark AI</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    <div class="container" style="text-align: center;">
+        <h1>Welcome to StorySpark AI</h1>
+        <p>Your magical journey into creating personalized, illustrated storybooks starts here.</p>
+        <% if (user) { %>
+            <a href="/dashboard" class="btn">Go to Your Dashboard</a>
+        <% } else { %>
+            <a href="/register" class="btn">Get Started for Free</a>
+        <% } %>
+    </div>
+</body>
+</html>

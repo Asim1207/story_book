@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= project.title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    <div class="container">
+        <div class="story-viewer">
+            <!-- Cover -->
+            <div class="story-page">
+                <h1><%= project.title %></h1>
+                <h2>By <%= project.authorName %></h2>
+                <% if (project.coverImageUrl) { %>
+                    <img src="<%= project.coverImageUrl %>" alt="Cover Image">
+                <% } %>
+            </div>
+
+            <!-- Pages -->
+            <% project.pages.forEach(page => { %>
+                <div class="story-page">
+                    <img src="<%= page.imageUrl %>" alt="Story Illustration">
+                    <p><%= page.text %></p>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</body>
+</html>
